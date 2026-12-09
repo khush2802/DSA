@@ -3,18 +3,22 @@
             // Language: C++
             // Link: https://leetcode.com/problems/number-of-provinces/
 
-                    q.pop();
+class Solution {
+public:
+    int findCircleNum(vector<vector<int>>& isConnected) {
+        int n = isConnected.size();
+        
+        vector<vector<int>> adj(n);
 
-                    for(auto j : adj[node]){
-                        if(!isVisited[j]){
-                            isVisited[j] = true;
-                            q.push(j);
-                        }
-                    }
-                }
+        for(int i =0; i < n; i++){
+            for(int j = 0; j<n; j++){
+                if(isConnected[i][j] == 1) adj[i].push_back(j);
             }
         }
-        return count;
 
-    }
-};
+        int count = 0;
+        vector<bool> isVisited(n, false);
+
+        for(int i = 0; i < n; i++){
+
+            if(!isVisited[i]){
