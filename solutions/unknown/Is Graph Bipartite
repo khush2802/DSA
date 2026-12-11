@@ -1,0 +1,24 @@
+// Title: Is Graph Bipartite?
+            // Difficulty: Unknown
+            // Language: C++
+            // Link: https://leetcode.com/problems/is-graph-bipartite?/
+
+class Solution {
+public:
+    bool dfs(vector<vector<int>>& graph, int curr, vector<int>& color, int pc){
+        color[curr] = pc;
+
+        for(auto v : graph[curr]){
+            if(color[curr] == color[v]) return false;
+
+            else if(color[v] == -1){
+                int colorv = 1 - pc;
+                if(!dfs(graph, v, color, colorv)) return false;
+            }
+            
+        }
+
+        return true;
+    }
+    bool isBipartite(vector<vector<int>>& graph) {
+        // using dfs
