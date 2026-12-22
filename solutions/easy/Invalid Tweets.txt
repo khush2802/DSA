@@ -1,0 +1,10 @@
+// Title: Invalid Tweets
+            // Difficulty: Easy
+            // Language: MySQL
+            // Link: https://leetcode.com/problems/invalid-tweets/
+
+# Write your MySQL query statement below
+SELECT tweet_id
+FROM Tweets
+WHERE content LIKE '%!%' OR '%''%' OR CHAR_LENGTH(content) > 15;
+
