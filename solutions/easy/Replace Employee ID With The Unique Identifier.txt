@@ -1,0 +1,11 @@
+// Title: Replace Employee ID With The Unique Identifier
+            // Difficulty: Easy
+            // Language: MySQL
+            // Link: https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/
+
+# Write your MySQL query statement below
+
+SELECT e.name, uni.unique_id
+FROM Employees as e
+LEFT JOIN EmployeeUNI as uni 
+ON e.id = uni.id;
