@@ -1,0 +1,15 @@
+// Title: Students and Examinations
+            // Difficulty: Easy
+            // Language: MySQL
+            // Link: https://leetcode.com/problems/students-and-examinations/
+
+# Write your MySQL query statement below
+
+SELECT stud.student_id, stud.student_name, sub.subject_name,
+    (
+        SELECT COUNT(*)
+        FROM Examinations e
+    ) AS attended_exams
+FROM Students stud
+        WHERE e.student_id = stud.student_id AND e.subject_name = sub.subject_name
+CROSS JOIN Subjects sub ORDER BY stud.student_id, sub.subject_name;
